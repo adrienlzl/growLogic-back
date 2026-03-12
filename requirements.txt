@@ -1,0 +1,15 @@
+# GrowLogic Backend - Dépendances Python
+# Framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+
+# Base de données & Auth (Supabase)
+supabase>=2.10.0
+pyjwt>=2.9.0
+
+# IA (Ollama)
+ollama>=0.3.0
+
+# Validation & Configuration
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
