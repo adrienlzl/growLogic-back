@@ -1,0 +1,25 @@
+meta {
+  name: Ajouter une plante
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/plants
+}
+
+headers {
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Mon Monstera",
+    "plantSpecies": "Monstera deliciosa",
+    "plantName": {
+      "normalName": "Monstère",
+      "latinName": "Monstera deliciosa"
+    }
+  }
+}

@@ -1,13 +1,13 @@
 -- =============================================================================
--- GrowLogic - RLS pour la table plants (si utilisée)
+-- GrowLogic - RLS pour la table plants (schéma growLogic)
 -- =============================================================================
 
-ALTER TABLE plants ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "growLogic".plants ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "Users can read own plants"
-    ON plants FOR SELECT
-    USING (auth.uid() = user_id);
+    ON "growLogic".plants FOR SELECT
+    USING (auth.uid() = "userId");
 
 CREATE POLICY "Users can insert own plants"
-    ON plants FOR INSERT
-    WITH CHECK (auth.uid() = user_id);
+    ON "growLogic".plants FOR INSERT
+    WITH CHECK (auth.uid() = "userId");

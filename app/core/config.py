@@ -29,6 +29,10 @@ class Settings(BaseSettings):
         default="",
         description="JWT Secret pour vérifier les tokens Supabase Auth",
     )
+    supabase_service_role_key: str = Field(
+        default="",
+        description="Clé service Supabase (bypass RLS) pour les opérations backend",
+    )
 
     # === Ollama ===
     ollama_base_url: str = Field(

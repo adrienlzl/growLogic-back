@@ -1,0 +1,14 @@
+meta {
+  name: Liste des capteurs
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/sensors
+}
+
+headers {
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+}

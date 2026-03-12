@@ -1,0 +1,14 @@
+meta {
+  name: Liste des données capteurs
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/sensor-data?limit=50
+}
+
+headers {
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+}

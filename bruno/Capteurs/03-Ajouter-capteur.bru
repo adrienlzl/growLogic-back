@@ -1,0 +1,22 @@
+meta {
+  name: Ajouter un capteur
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/sensors
+}
+
+headers {
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "sensorId": "arduino-001",
+    "sensorType": "temperature",
+    "plantsId": []
+  }
+}

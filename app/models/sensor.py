@@ -1,42 +1,41 @@
 """
-Schémas Pydantic pour les données des capteurs IoT.
-Température, humidité du sol, etc.
+Schémas Pydantic pour les capteurs (growLogic.sensors).
 """
 
 from datetime import datetime
-from typing import Optional
+from typing import Any
 
 from pydantic import BaseModel, Field
 
 
-class SensorData(BaseModel):
-    """Données brutes d'un capteur à un instant T."""
+class SensorListItem(BaseModel):
+    """Capteur dans une liste."""
 
-    temperature: float = Field(
-        ...,
-        description="Température en degrés Celsius",
-        ge=-50,
-        le=100,
-    )
-    soil_humidity: float = Field(
-        ...,
-        description="Humidité du sol en pourcentage (0-100)",
-        ge=0,
-        le=100,
-    )
-    recorded_at: datetime = Field(
-        default_factory=datetime.utcnow,
-        description="Date et heure de l'enregistrement",
-    )
+    id: str
+    sensorId: str
+    name: str | None = None
+    sensorType: str | None = None
+    userId: str
+    plantsId: list[str] = Field(default_factory=list)
+    createdAt: datetime | None = None
 
 
-class SensorStatusResponse(BaseModel):
-    """
-    Réponse pour GET /status.
-    Retourne les dernières données des capteurs.
-    """
+class SensorDetail(BaseModel):
+    """Détails complets d'un capteur."""
 
-    temperature: float = Field(..., description="Dernière température en °C")
-    soil_humidity: float = Field(..., description="Dernière humidité du sol en %")
-    recorded_at: datetime = Field(..., description="Date/heure de la mesure")
-    plant_id: Optional[str] = Field(None, description="ID de la plante associée")
+    id: str
+    createdAt: datetime
+    sensorId: str
+    name: str | None = None
+    sensorType: str | None = None
+    userId: str
+    plantsId: list[str] = Field(default_factory=list)
+
+
+class SensorCreate(BaseModel):
+    """Données pour créer un capteur."""
+
+    sensorId: str = Field(..., min_length=1, max_length=255)
+    name: str | None = Field(None, max_length=255)
+    sensorType: str | None = Field(None, max_length=255)
+    plantsId: list[str] = Field(default_factory=list, max_length=50)

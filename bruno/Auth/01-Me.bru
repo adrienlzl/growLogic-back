@@ -1,0 +1,14 @@
+meta {
+  name: Utilisateur connecté
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/auth/me
+}
+
+headers {
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+}

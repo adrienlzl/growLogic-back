@@ -1,0 +1,15 @@
+meta {
+  name: Détail d'une plante
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/plants/detail
+}
+
+headers {
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+  X-Plant-Id: 
+}

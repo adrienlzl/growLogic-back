@@ -1,0 +1,14 @@
+meta {
+  name: Liste des plantes
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/plants
+}
+
+headers {
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+}

@@ -1,0 +1,15 @@
+meta {
+  name: Détail d'un capteur
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/sensors/detail
+}
+
+headers {
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+  X-Sensor-Id: 
+}

@@ -1,17 +1,21 @@
 -- =============================================================================
--- GrowLogic - Table plants (optionnelle)
--- Plantes associées aux utilisateurs pour le filtrage des capteurs
+-- GrowLogic - Table plants (schéma growLogic)
+-- Plantes avec nom, type, famille, espèce et noms (normal/latin)
 -- =============================================================================
 
-CREATE TABLE IF NOT EXISTS plants (
+CREATE TABLE IF NOT EXISTS "growLogic".plants (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+    "createdAt" TIMESTAMPTZ DEFAULT NOW(),
     name VARCHAR(255) NOT NULL,
-    species VARCHAR(255),
-    created_at TIMESTAMPTZ DEFAULT NOW()
+    personality VARCHAR(255),
+    "plantType" VARCHAR(255),
+    "userId" UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+    "plantFamily" VARCHAR(255),
+    "plantSpecies" VARCHAR(255) NOT NULL,
+    "plantName" JSONB NOT NULL CHECK (
+        "plantName" ? 'normalName' AND "plantName" ? 'latinName'
+    )
 );
 
--- Lien optionnel : sensor_readings.plant_id -> plants.id
--- À exécuter après sensor_readings si la table existe déjà
--- ALTER TABLE sensor_readings ADD CONSTRAINT fk_plant
---     FOREIGN KEY (plant_id) REFERENCES plants(id) ON DELETE SET NULL;
+-- Index pour les requêtes par utilisateur
+CREATE INDEX IF NOT EXISTS idx_plants_user_id ON "growLogic".plants("userId");
